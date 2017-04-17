@@ -1,4 +1,4 @@
-This small example shows you how to create a RuleBook with Rules that execute actions based on conditions.
+This small example shows you how to create a RuleBook with Rules that execute actions based on conditions. It also shows how facts can be chained across rules and how a result can be derived from the execution of a RuleBook.
 
 ## Add the RuleBook Core dependency
 
