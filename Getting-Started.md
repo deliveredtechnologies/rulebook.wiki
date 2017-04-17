@@ -4,37 +4,20 @@ This small example shows you how to create a RuleBook with Rules that execute ac
 
 **For Maven**
 
-Add the SNAPSHOT repository
-```xml
-<repository>
-  <id>sonatype</id>
-  <name>sonatype snapshot repository</name>
-  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-</repository>
-```
-
 Add the dependency
 ```xml
 <dependency>
   <groupId>com.deliveredtechnologies</groupId>
   <artifactId>rulebook-core</artifactId>
-  <version>0.5-SNAPSHOT</version>
+  <version>0.5</version>
 </dependency>
 ```
 
 **For Gradle**
 
-Add the SNAPSHOT repository
-repositories {
-  mavenCentral()
-  maven {
-    url "https://oss.sonatype.org/content/repositories/snapshots"
-  }
-}
-
 Add the dependency
 ```xml
-compile 'com.deliveredtechnologies:rulebook-core:0.5-SNAPSHOT'
+compile 'com.deliveredtechnologies:rulebook-core:0.5'
 ```
 
 ## Write a RuleBook using the RuleBook Java DSL
@@ -42,11 +25,35 @@ compile 'com.deliveredtechnologies:rulebook-core:0.5-SNAPSHOT'
 ```java
 import com.deliveredtechnologies.rulebook.lang.RuleBookBuilder;
 
-public static void main(String args[]) {
-  RuleBook<String> petRuleBook = RuleBookBuilder.create().withResultType(String.class)
-    .withDefaultResult("You probably lonely; you could use a pet!")
-    .addRule(rule -> rule
-      .when(facts -> facts.get
+public class PetMessage {
+  /* arg[0]    the number of pets
+   * arg[1]    the number of kids
+   */
+  public static void main(String args[]) {
+    NameValueReferableMap factMap = new FactMap();
+    factMap.setValue("number of pets", Integer.valueOf(args[0]));
+    factMap.setValue("number of kids", Integer.valueOf(args[1]));
+
+    RuleBook<String> petRuleBook = RuleBookBuilder.create().withResultType(String.class)
+      .withDefaultResult("You're probably lonely. You could use a pet!")
+      .addRule(rule -> rule
+        .when(facts -> facts.IntVal("number of pets") == 0)
+        .then(facts -> facts.setValue("pet owner", false)))
+      .addRule(rule -> rule
+        .when(facts -> facts.IntVal("number of kids") > 0)
+        .then(facts -> facts.setValue("parent", true)))
+      .addRule(rule -> rule.withFactType(Boolean.class)
+        .when(facts -> facts.getValue("parent") && !facts.getValue("pet owner"))
+        .then((facts, result) -> result.setValue("You should get a pet. Every kid should have a pet."))
+        .stop())
+      .addRule(rule -> rule.withFactType(Boolean.class)
+        .when(facts -> facts.getValue("pet owner"))
+        .then((facts, result) -> result.setValue("You're a pet owner. That's awesome!")))
+      .build();
+
+    petRuleBook.run(factMap);
+    petRuleBook.getResult().ifPresent(System.out::println);
+  }
 }
 
 
