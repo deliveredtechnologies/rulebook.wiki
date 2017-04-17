@@ -26,7 +26,8 @@ compile 'com.deliveredtechnologies:rulebook-core:0.5'
 import com.deliveredtechnologies.rulebook.lang.RuleBookBuilder;
 
 public class PetMessage {
-  /* arg[0]    the number of pets
+  /* 
+   * arg[0]    the number of pets
    * arg[1]    the number of kids
    */
   public static void main(String args[]) {
