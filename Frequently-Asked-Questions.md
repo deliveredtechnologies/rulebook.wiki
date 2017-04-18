@@ -1,1 +1,2 @@
-Frequently asked questions go here.
+1. **Does RuleBook persist state between Rules?**
+
