@@ -14,7 +14,7 @@ Not every RuleBook needs a Result. Some RuleBooks might just perform actions or 
 
 Currently, the default (and only) RuleBook packaged with rulebook-core is CoRRuleBook. CoRRuleBook uses the Chain of Responsibility (CoR) pattern to chain Rules together in the order in which they are added to a RuleBook. A planned future update to RuleBook includes adding other algorithms. And of course, you can always create your own RuleBook with your own algorithm by implementing the RuleBook interface.
 
-**5. Does Chain of Responsibility Scale? How is that different from Rete?**
+**5. Does Chain of Responsibility Scale? How is it different from Rete?**
 
 Chain of Responsibility will scale to thousands of Rules and perhaps more. Just imagine trying to keep track of thousands of Rules.
 
