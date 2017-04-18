@@ -1,2 +1,23 @@
 **1. Does RuleBook persist state between Rules?**
 
+Yes! State is transferred from one Rule to the next in a RuleBook using facts (objects of type NameValueReferrable). Facts, as their type implies contain a name and a reference. If a fact is changed or added in a Rule then that change or addition is present for other Rules down the rule chain.
+
+**2. What is a Result? When would I need a RuleBook Result?**
+
+Put simply, a RuleBook Result is an object that refers to another object. Results are useful for RuleBooks that are expected to produce a single value (object) of a particular type. Since the current value of a RuleBook's Result is propagated to every Rule invoked in the RuleBook, each Rule can both view and manipulate the value of the RuleBook's Result.
+
+**3. Why do some RuleBooks have a Result and others don't?**
+
+Not every RuleBook needs a Result. Some RuleBooks might just perform actions or manipulate facts. That's why a RuleBook's Result is optional.
+ 
+**4. How does RuleBook chain Rules together?**
+
+Currently, the default (and only) RuleBook packaged with rulebook-core is CoRRuleBook. CoRRuleBook uses the Chain of Responsibility (CoR) pattern to chain Rules together in the order in which they are added to a RuleBook. A planned future update to RuleBook includes adding other algorithms. And of course, you can always create your own RuleBook with your own algorithm by implementing the RuleBook interface.
+
+**5. Does Chain of Responsibility Scale? How is that different from Rete?**
+
+Chain of Responsibility will scale to thousands of Rules and perhaps more. Just imagine trying to keep track of thousands of Rules.
+
+Rete is a high performance matching algorithm. Rete may execute rules in any order where the rules available for execution meet the conditions necessary for their execution. It presumes that the ordering of rules is not relevant for their execution. For these reasons, Rete can scale well for computation at an increased memory cost. The caveat is that Rete requires that rules be written a way that works best for Rete. It also means that Rete is a very poor candidate for workflow an related applications.
+
+Chain of Responsibility, on the other hand, favors simplicity and predictability over performance. That's not to say that Chain of Responsibility isn't fast or that it can't scale. But it does mean that with Chain of Responsibility, the order in which Rules are invoked is completely predictable, which makes it easy to learn and use. And the number of rules that should be added to the rule chain is in the thousands, instead of the millions, which is more than sufficient for most applications. 
