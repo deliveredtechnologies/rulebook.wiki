@@ -1,2 +1,2 @@
-1. **Does RuleBook persist state between Rules?**
+**1. Does RuleBook persist state between Rules?**
 
