@@ -1,10 +1,8 @@
 ```java    
-    RuleBookBuilder ruleBook = RuleBookBuilder.create()
-      .addRule(rule -> rule
-        .when(f -> true) //not required; shown for illustrative purposes
-        .then(f -> f.setValue("msg", "RuleBook is the best!")))
-      .addRule(rule -> rule
-        .using("msg")
-        .then(System.out::println))
-      .build();
+    ruleBook.run(facts);
+```
+
+```java
+    RuleBook ruleBookFromPkg = new RuleBookRunner("com.example.myrulebook");
+    ruleBookFromPkg.run(facts);
 ```
