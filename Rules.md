@@ -18,7 +18,7 @@ An important thing to note about evaluating conditions is that facts supplied to
 
 ```java
 Rule<String, Object> rule = new GoldenRule<>(String.class);
-rule.addFacts(new Fact<String>("str", "String Value"), new Fact<Boolean>("bool", true));
+rule.addFacts(new Fact("str", "String Value"), new Fact("bool", true));
 rule.setCondition(facts -> facts.getValue("bool")); 
 rule.addAction(facts -> System.out.println(facts.getValue("str")));
 rule.invoke(); //returns false; invocation of the condition will fail since "bool" fact is not available
@@ -27,4 +27,35 @@ rule.invoke(); //returns false; invocation of the condition will fail since "boo
 In the above example, the action that prints the value of the "str" fact is not executed. The reason the action is not executed is because the type of the facts used in the Rule is String, but "bool" is type Boolean. And since Boolean does not match the type of facts used by the Rule, it is not available in the Rule's condition.
 
 ### Executing a Rule's Action(s)
+
+A Rule's actions are invoked upon the execution of the invoke() method in the order in which they are added to the Rule if and only if the Rule's condition evaluates to true. If any action throws an exception, if the condition throws an exception or if the condition does not evaluate to true then the invoke() method will return false. However, if the condition evaluates to true and if all actions execute successfully, then the invoke() method will return true.
+
+Like a Rule's condition, the facts available to a Rule's action are filtered by the type of facts that are used by the Rule as shown in the following example.
+
+```java
+Rule<String, Object> rule = new GoldenRule<>(String.class);
+rule.addFacts(new Fact("str", "String Value"), new Fact("bool", true));
+rule.addAction(System.out:println); //only the "str" fact is available because it's the only String fact
+rule.invoke(); //returns true
+```
+
+Unlike a Rule's condition, actions can accept facts or facts and a result as shown in the example below.
+
+```java
+Rule<Boolean, String> rule = new GoldenRule<>(String.class);
+rule.addFacts(new Fact("str", "String Value"), new Fact("bool", true));
+rule.setCondition(facts -> facts.getOne())
+rule.addAction(System.out:println); //only the "bool" fact is available because it's the only Boolean fact
+rule.addAction((facts, result) -> result.setResult("Completed rule actions!")); //the Result type is String!
+if (rule.invoke()) { //should evaluate to true because all actions should execute
+  rule.getResult().ifPresent(System.out::println);
+}
+```
+
+The above example should print the following.
+
+```bash
+true
+Completed rule actions!
+```
 
