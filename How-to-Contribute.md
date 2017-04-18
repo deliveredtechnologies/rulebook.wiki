@@ -1,8 +1,11 @@
 ```java    
-    ruleBook.run(facts);
-```
+    @Configuration
+    public class SpringConfig {
+        ...
 
-```java
-    RuleBook ruleBookFromPkg = new RuleBookRunner("com.example.myrulebook");
-    ruleBookFromPkg.run(facts);
+        @Bean
+        public RuleBookFactoryBean springRuleBook() {
+            return new RuleBookFactoryBean("com.example.myrulebook");
+        }
+    }
 ```
