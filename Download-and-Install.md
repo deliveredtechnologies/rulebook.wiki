@@ -3,6 +3,45 @@
 ```bash
 git clone -b develop https://github.com/rulebook-rules/rulebook.git
 ```
+## Build RuleBook
 
-## Fork RuleBook
+RuleBook requires both the Java 1.8 JDK (or higher) and Gradle 2.4 (or higher) for building the source code.
+
+```bash
+cd rulebook
+gradle build
+```
+
+## Using RuleBook With Maven
+
+To use the a RuleBook release, just add the release version to your pom.xml.
+
+```xml
+<dependency>
+  <groupId>com.deliveredtechnologies</groupId>
+  <artifactId>rulebook-core</artifactId>
+  <version>0.5</version>
+</dependency>
+```
+
+To use a RuleBook SNAPSHOT (Development) release, add the Sonatype SNAPSHOT repository to your pom.xml.
+
+```xml
+<repositories>
+  <repository>
+    <id>sonatype</id>
+    <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+  </repository>
+</repositories>
+```
+
+Then add the SNAPSHOT dependency to your pom.xml.
+
+```xml
+<dependency>
+  <groupId>com.deliveredtechnologies</groupId>
+  <artifactId>rulebook-core</artifactId>
+  <version>0.5.1-SNAPSHOT</version>
+</dependency>
+```
 
