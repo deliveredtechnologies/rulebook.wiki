@@ -8,7 +8,7 @@ Add the dependency
 ```xml
 <dependency>
   <groupId>com.deliveredtechnologies</groupId>
-  <artifactId>rulebook-core</artifactId>
+  <artifactId>rulebook-spring</artifactId>
   <version>0.5</version>
 </dependency>
 ```
@@ -17,7 +17,7 @@ Add the dependency
 
 Add the dependency
 ```groovy
-compile 'com.deliveredtechnologies:rulebook-core:0.5'
+compile 'com.deliveredtechnologies:rulebook-spring:0.5'
 ```
 
 ## RuleBookFactoryBean
