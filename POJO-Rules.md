@@ -1,2 +1,21 @@
 POJO Rules give the developer a ton of flexibility. Whereas, RuleBooks built with the Java DSL can be a great way to quickly and easily construct well bounded RuleBooks, POJO Rules allow the developer to create a library of Rules in a package that defines a RuleBook.
 
+## What is a POJO Rule?
+
+Put simply, a POJO Rule is a Rule that is annotated so that an ordinary developer defined object can be converted into a Rule. Unlike Rules defined with the [Java DSL](RuleBook's-Java-DSL), POJO Rules are defined on a per class basis. So one POJO Rule can only define one Rule.
+
+POJO Rules can be converted to Rules on an individual basis, using RuleAdapter. Or more commonly, they can be combined into a RuleBook using all of the POJO Rules contained in a particular package using a RuleBookRunner.
+
+## Creating POJO Rules
+
+All POJO Rules must be annotated by @Rule. A method annotated with @When that has no parameters and a boolean return type is mapped to the Rule's condition. One or more methods annotated with @Then that have no parameters are mapped to the Rule's action(s).
+
+@Then annotated action methods can be in one of the two forms:
+
+* @Then annotated method that returns RuleState -  If RuleState.BREAK is returned, the Rule chain is broken and the RuleBook is stopped.
+* @Then annotated method that returns nothing - simply executes the method.
+
+@Given annotated instance variables are injected with the value of the fact that has the name of the @Given value property. Annotating a FactMap or NameValueReferableMap with @Given injects that instance variable with all of the facts for the RuleBook. Annotating a NaveValueReferable or Fact with @Given injects that instance variable with the fact corresponding to the fact name supplied to the @Given value property. Finally, a collection (Set, Map, List) can be annotated with Given to inject the collection with all facts of the collection's generic type.
+
+
+
