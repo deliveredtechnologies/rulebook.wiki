@@ -45,3 +45,28 @@ Then add the SNAPSHOT dependency to your pom.xml.
 </dependency>
 ```
 
+## Using RuleBook With Gradle
+
+To use the RuleBook release, just add the release version to build.gradle.
+
+```groovy
+compile: 'com.deliveredtechnologies:rulebook-core:0.5'
+```
+
+To use a RuleBook SNAPSHOT (Development) release, add the Sonatype SNAPSHOT repository to build.gradle.
+
+```groovy
+repositories {
+    maven {
+        url "https://oss.sonatype.org/content/repositories/snapshots"
+    }
+}
+```
+
+Then add the SNAPSHOT dependency to your build.gradle.
+
+```groovy
+compile: 'com.deliveredtechnologies:rulebook-core:0.5.1'
+```
+
+
