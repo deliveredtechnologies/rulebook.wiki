@@ -15,7 +15,12 @@ All POJO Rules must be annotated by @Rule. A method annotated with @When that ha
 * @Then annotated method that returns RuleState -  If RuleState.BREAK is returned, the Rule chain is broken and the RuleBook is stopped.
 * @Then annotated method that returns nothing - simply executes the method.
 
-@Given annotated instance variables are injected with the value of the fact that has the name of the @Given value property. Annotating a FactMap or NameValueReferableMap with @Given injects that instance variable with all of the facts for the RuleBook. Annotating a NaveValueReferable or Fact with @Given injects that instance variable with the fact corresponding to the fact name supplied to the @Given value property. Finally, a collection (Set, Map, List) can be annotated with Given to inject the collection with all facts of the collection's generic type.
+@Given annotated instance variables are injected in the following ways:
+
+* Instance variables are injected with the value of the fact that has the name of the @Given value property. 
+* A FactMap or NameValueReferableMap instance variable with no @Given value property is injected with all the facts for the RuleBook. 
+* NaveValueReferable or Fact instance variables are injected with the fact that has the name of the @Given value property. 
+* A collection (Set, Map, List) instance variable with no @Given value property is injected with all facts of the collection's generic type.
 
 
 
