@@ -8,4 +8,4 @@ RuleBook is a great tool for developers looking to get a handle on business logi
 
 Currently, RuleBook implements a single pattern for chaining Rules: Chain of Responsibility. The benefit of using this pattern, of course, is that it is useful in applications more commonplace than amassing a rules library consisting of millions and millions of rules (yes, that actually does happen). Abstracting a command chain or a workflow is a perfect reason to use RuleBook. Processing dozens or even hundreds of Rules is also a great use for RuleBook. Basically, if you want a solution to the common problems often associated with layered business logic that you can implement in minutes instead of days, or even weeks, then RuleBook is a great solution. And it's getting even better. 
 
-Check out the contents of this Wiki to detailed information of how RuleBook works and how you can start using RuleBook today!
+Check out the contents of this Wiki to get detailed information on how RuleBook works and how you can start using RuleBook today!
