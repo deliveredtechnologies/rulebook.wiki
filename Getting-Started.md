@@ -16,7 +16,7 @@ Add the dependency
 **For Gradle**
 
 Add the dependency
-```xml
+```groovy
 compile 'com.deliveredtechnologies:rulebook-core:0.5'
 ```
 
