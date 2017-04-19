@@ -1,6 +1,6 @@
 The quickest and easiest way to create a RuleBook and/or Rules is with the Java Domain Specific Language (DSL). While using the Java DSL to create a RuleBook might not be appropriate for all situations, it's important to know how to use the DSL.
 
-##Creating a RuleBook Using the Java DSL
+## Creating a RuleBook Using the Java DSL
 
 ```java
 RuleBook ruleBook = RuleBookBuilder.create().withResultType(String.class).withDefaultResult("unknown breed")
