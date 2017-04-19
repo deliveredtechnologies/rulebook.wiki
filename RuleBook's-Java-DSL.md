@@ -26,6 +26,33 @@ A RuleBookBuilder uses an intuitive internal language within Java to construct R
 
 An interesting thing to note is that when adding Rules using the RuleBookBuilder, the only time the Result type is specified is when the RuleBookBuilder is first created. That's because the type is propagated to the functional interface used to define the lambda expression. The bottom line is that you don't have to know the type of the Result for each Rule added using a RuleBookBuilder that already had it's Result type specified; RuleBook handles the type declaration for you.
 
+### Stopping the Rule Chain
+
+Let's take the above example with some _slight_ modifications.
+
+```java
+RuleBook ruleBook = RuleBookBuilder.create().withResultType(String.class).withDefaultResult("unknown breed")
+  .addRule(rule -> rule.withFactType(Boolean.class)
+    .when(facts -> !facts.getValue("sheds"))
+    .then((facts, result) -> result.setValue("poodle"))
+    .stop())
+  .addRule(rule -> rule
+    .when(facts -> facts.containsKey("color"))
+    .then((facts, result) -> result.setValue(facts.getValue("color") + " " + result.getValue())))
+  .build();
+
+ruleBook.run(facts); //assume that facts was a NameValueReferableMap previously created
+ruleBook.getResult().ifPresent(System.out::println);
+```
+
+Did you see what changed? The first rule now has a stop() statement at the end. The stop() statement stops the Rule chain after the Rule with the stop() statement successfully completes. So, a few conditions have to happen in order for a Rule to stop the Rule chain in a RuleBook.
+
+1. A RuleBuilder has to include the stop() statement when building a Rule.
+2. The Rule that contains the stop() statement must have it's condition successfully evaluate to true.
+3. The Rule that contains the stop() statement must have it's action(s) successfully complete.
+
+Once the action(s) of a Rule that contains the stop() statement complete, the Rule chain will break and execution of the RuleBook will stop.
+
 ## Creating a Rule Using the Java DSL
 
 In the example above, notice how there was no given() statement included when building a Rule inside the RuleBuilder. That's because it's not available. And why would it be? Rules are provided their facts by the RuleBook they belong to. So, when you build a Rule using the Lambda syntax inside RuleBuilder's addRule() method, the given is implicit and as mentioned above, the Result type is inferred.
