@@ -1,1 +1,1 @@
-About Spring Support
+RuleBook has great support for Spring! 
