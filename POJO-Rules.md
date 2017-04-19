@@ -22,5 +22,5 @@ All POJO Rules must be annotated by @Rule. A method annotated with @When that ha
 * NaveValueReferable or Fact instance variables are injected with the fact that has the name of the @Given value property. 
 * A collection (Set, Map, List) instance variable with no @Given value property is injected with all facts of the collection's generic type.
 
-
+A POJO Rule can also have a single @Result annotated instance variable. The value of the @Result instance variable will be the value of the result of the Rule following the successful execution of any @Then annotated method.
 
