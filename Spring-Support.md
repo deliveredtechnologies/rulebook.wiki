@@ -1,5 +1,25 @@
 RuleBook provides Spring support through the rulebook-spring Maven artifact. By adding rulebook-spring to your project dependencies, RuleBook gains Spring support through RuleBookFactoryBean and SpringRuleBook. RuleBookFactoryBean allows developers to quickly configure RuleBooks for Spring injection, including RuleBooks that scan for POJO Rules and predefined RuleBooks. SpringRuleBook is a RuleBook decorator that allows POJO Rules to be injected by Spring and then added to RuleBook simply by using the addRule() method. A @RuleBean annotation is also available as a convenience for the injection of POJO Rules.
 
+## Add the RuleBook Spring dependency
+
+**For Maven**
+
+Add the dependency
+```xml
+<dependency>
+  <groupId>com.deliveredtechnologies</groupId>
+  <artifactId>rulebook-core</artifactId>
+  <version>0.5</version>
+</dependency>
+```
+
+**For Gradle**
+
+Add the dependency
+```groovy
+compile 'com.deliveredtechnologies:rulebook-core:0.5'
+```
+
 ## RuleBookFactoryBean
 
 RuleBookFactoryBean is the easiest way to use RuleBook with Spring. Simply add it to the Spring configuration.
