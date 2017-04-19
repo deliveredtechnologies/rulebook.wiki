@@ -43,5 +43,101 @@ public class MyPojoRule {
 
 A POJO Rule can also have a single @Result annotated instance variable. The value of the @Result instance variable will be the value of the result of the Rule following the successful execution of any @Then annotated method.
 
+**Example of a complete POJO Rule**
+
+```java
+package com.example.rulebook.pet
+
+import com.deliveredtechnologies.rulebook.annotation.*;
+
+@Rule
+public class MyPojoRule {
+  @Given("sound")
+  String sound;
+
+  @Given("primary action")
+  String action;
+
+  @Result
+  String petType;
+
+  @Then
+  public void then() {
+    if (sound.equals("meow") && action.equals("sleep")) {
+      petType = "cat";
+    }
+  }
+}
+```
+
+## Using POJO Rules
+
+The most common way to use POJO Rules is via the RuleBookRunner. As stated above, RuleBookRunner combines all of the Rules in a package into a RuleBook. Let's look at an example.
+
+```java
+RuleBook ruleBook = new RuleBookRunner("com.example.rulebook.pet");
+ruleBook.run(facts); //assume facts were previously defined
+```
+
+And that's all there is to it! RuleBookRunner scans the specified package for POJO Rules and combines them into a RuleBook.
+
+### Ordering of POJO Rules
+
+In the above example, only a single POJO Rule was used. So, order didn't really matter. But what if there are multiple POJO Rules in a package and we want to ensure that ordering of those Rules is enforced. Fortunately, RuleBook has us covered. The @Rule annotation allows for an order property to be specified. Rules that have the same order property value may be run in any order. However, Rules with distinct order property values will be run in the order in which they are specified by the order property.
+
+Let's check out an example.
+
+```java
+package com.example.rulebook.pet
+
+import com.deliveredtechnologies.rulebook.annotation.*;
+
+@Rule(order = 1)
+public class CatRule {
+  @Given("sound")
+  String sound;
+
+  @Given("primary action")
+  String action;
+
+  @Result
+  String petType;
+
+  @Then
+  public void then() {
+    if (sound.equals("meow") && action.equals("sleep")) {
+      petType = "cat";
+    }
+  }
+}
+```
 
 
+```java
+package com.example.rulebook.pet
+
+import com.deliveredtechnologies.rulebook.annotation.*;
+
+@Rule(order = 2)
+public class PersianRule {
+  @Given("face shape")
+  String faceShape;
+
+  @Result
+  String petType;
+
+  @Then
+  public void then() {
+    if (petType.equals("cat") && faceShape.equals("smushed")) {
+      petType = "Persian cat";
+    }
+  }
+}
+```
+
+```java
+RuleBook ruleBook = new RuleBookRunner("com.example.rulebook.pet");
+ruleBook.run(facts); //assume facts were previously defined
+```
+
+In the above example, CatRule runs first in the Rule chain and then PersianRule runs next.
