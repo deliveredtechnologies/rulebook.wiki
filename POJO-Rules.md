@@ -22,5 +22,26 @@ All POJO Rules must be annotated by @Rule. A method annotated with @When that ha
 * NaveValueReferable or Fact instance variables are injected with the fact that has the name of the @Given value property. 
 * A collection (Set, Map, List) instance variable with no @Given value property is injected with all facts of the collection's generic type.
 
+```java
+@Rule
+public class MyPojoRule {
+
+  @Given("a fact name")
+  String strFact; //injects a fact value of type String with the name "a fact name"
+
+  @Given("a fact name")
+  Fact fact; //injects a fact with the name "a fact name"
+
+  @Given
+  FactMap factMap; //injects a FactMap with all facts applied to the RuleBook
+ 
+  @Given
+  List<Integer> intFactList; //injects a List of all Integer facts applied to the RuleBook
+
+...
+```
+
 A POJO Rule can also have a single @Result annotated instance variable. The value of the @Result instance variable will be the value of the result of the Rule following the successful execution of any @Then annotated method.
+
+
 
