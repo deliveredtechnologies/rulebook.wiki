@@ -1,6 +1,6 @@
 ## Welcome to the RuleBook wiki!
 
-The README is having a hard time containing all the great new stuff coming to RuleBook. So, a Wiki was needed to keep it from bursting from the seams and provide information on how RuleBook can be used and all the things it can do.
+The README is having a hard time containing all the great new stuff coming to RuleBook. So, a Wiki was needed to keep it from bursting from the seams.
 
 ## About RuleBook
 
