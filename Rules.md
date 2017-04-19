@@ -59,3 +59,40 @@ true
 Completed rule actions!
 ```
 
+## Working with Facts
+
+Facts are just information provided to Rules in the form of a name/value pair, where the name is a String value and the value is an object reference. Specifically, fact is an instance of NameValueReferable. Facts are represented this way so that a name always refers to a fact, regardless if the fact's object is mutable or not. 
+
+Facts can be added individually to Rules or passed as a group to a RuleBook, as a NameValueReferableMap. The included instance of NameValueReferableMap is appropriately named FactMap. A NameValueReferableMap is really just a Map of NameValueReferable objects, or facts. However, NameValueReferableMap has a few tricks up its sleeve to make it more convenient to work with. 
+
+For example, a simple Map of facts would require the following syntax to get a fact's value.
+
+```java
+Object value = hashMapOfFacts.get("fact key").getValue();
+```
+
+However, if we use NameValueReferableMap, the following statement should work as its equivalent.
+
+```java
+Object value = nameValueReferableMap.getValue("fact key");
+```
+
+Similarly, the setValue method can be used on a FactMap (which implements NameValueReferable) to set the value of the associated fact or create a new one with a name equivalent to the key value.
+
+```java
+factMap.setValue("new fact", obj); //assume obj was some object that was previously created.
+```
+
+Remember from above that Rules can be restricted to use a specific fact type. Well, sometimes Rules need to use facts of more than one type. Consider the following example using the RuleBuilder (discussed in [RuleBook's Java DSL](https://github.com/rulebook-rules/rulebook/wiki/RuleBook's-Java-DSL)).
+
+```java
+Rule rule = RuleBuilder.create()
+  .when(facts -> facts.getIntVal("some value") > 10)
+  .using("some value")
+  .then(facts -> facts.setValue("message", "Over ten!"))
+  .using("message")
+  .then(System.out::println)
+  .build()
+```
+
+No specific fact type was set for the Rule above. That means facts of every type are available to the Rule. But it also means that if you want a fact to behave like a specific type, then you have to cast that fact... except in many cases you don't. Because the NameValueReferableMap object provided to the when() and then() methods of any Rule or RuleBuilder are decorated with NameValueReferableTypeConvertible. And NameValueReferableTypeConvertible provides convenience methods, like getIntVal() that do the conversions for you.
