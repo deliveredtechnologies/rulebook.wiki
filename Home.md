@@ -1,4 +1,4 @@
-## Welcome to the RuleBook wiki!
+## Welcome to the RuleBook Wiki!
 
 The README is having a hard time containing all the great new stuff coming to RuleBook. So, a Wiki was needed to keep it from bursting at the seams.
 
