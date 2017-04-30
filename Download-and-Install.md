@@ -41,7 +41,7 @@ Then add the SNAPSHOT dependency to your pom.xml.
 <dependency>
   <groupId>com.deliveredtechnologies</groupId>
   <artifactId>rulebook-core</artifactId>
-  <version>0.5.2-SNAPSHOT</version>
+  <version>0.6-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -66,7 +66,7 @@ repositories {
 Then add the SNAPSHOT dependency to your build.gradle.
 
 ```groovy
-compile: 'com.deliveredtechnologies:rulebook-core:0.5.2'
+compile: 'com.deliveredtechnologies:rulebook-core:0.6-SNAPSHOT'
 ```
 
 
