@@ -34,3 +34,46 @@ public class MyPojoRule { ...
 ```
 
 A rule with an order = 1 will be invoked prior to a rule with an order = 2, and so on. Rules with the same order may be invoked in any sequence.
+
+**7. How can I break the Rule chain on the first Rule whose condition is met?**
+Using the RuleBook DSL, if the stop() method is used, then the Rule will break the rule chain (1) if the Rule's condition evaluates to true (2) if the Rule's action (i.e. then() functionality) executes successfully.
+
+```java
+  RuleBook ruleBook = RuleBookBuilder.create()
+        .addRule(
+            RuleBuilder.create()
+                .withFactType(String.class)
+                .when(facts -> true)
+                .then(someAction)
+                .stop() //signals that the rule should break the rule chain upon successful completion
+                .build())
+        .addRule(
+            RuleBuilder.create()
+                .withFactType(String.class)
+                .when(facts -> true)
+                .then(someOtherAction)
+                .build())
+        .build();
+
+  ruleBook.run(factMap);
+```
+
+In the above example, _someAction_ will be invoked and then break the Rule chain. _someOtherAction_ will never be invoked because the Rule chain would have been broken prior to executing the second Rule.
+
+Similar functionality can be achieved using POJO rules as follows:
+
+```java
+
+@Rule
+public class MyPojoRule {
+  @When
+  public boolean when() {
+    return true; //the condition is true, so the @Then method will be called
+  }
+  
+  @Then
+  public RuleState then() {
+    return RuleState.BREAK; //breaks the rule chain
+  }
+}
+```
