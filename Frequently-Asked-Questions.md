@@ -21,3 +21,16 @@ Chain of Responsibility will scale to thousands of Rules and perhaps more. Just 
 Rete is a high performance matching algorithm. Rete may execute rules in any order where the rules available for execution meet the conditions necessary for their execution. It presumes that the ordering of rules is not relevant for their execution. For these reasons, Rete can scale well for computation at an increased memory cost. The caveat is that Rete requires that rules be written in a way that works best for Rete, which is not the most intuitive way to write rules. It also means that Rete is a very poor candidate for workflow an related applications.
 
 Chain of Responsibility, on the other hand, favors simplicity and predictability over performance. That's not to say that Chain of Responsibility isn't fast or that it can't scale. But it does mean that with Chain of Responsibility, the order in which Rules are invoked is completely predictable, which makes it easy to learn and use. It also means that Chain of Responsibility can be used for workflow. The tradeoff is the maximum number of rules that should be added to the rule chain is in the thousands, instead of the millions, which is still more than sufficient for most applications. 
+
+**6. How do I specify the order that Rules are invoked?
+
+The default implementation (and currently the only packaged implementation) of RuleBook is CoRRuleBook, which chains Rules using the Chain of Responsibility pattern. Rules added using that implementation are invoked in the order in which they are added.
+
+If you are using POJO rules, ordering can be specified in the @Rule annotation as follows:
+
+```java
+@Rule(order = 1)
+public class MyPojoRule { ...
+```
+
+A rule with an order = 1 will be invoked prior to a rule with an order = 2, and so on. Rules with the same order may be invoked in any sequence.
