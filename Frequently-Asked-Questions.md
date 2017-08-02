@@ -37,7 +37,7 @@ A rule with an order = 1 will be invoked prior to a rule with an order = 2, and 
 
 **7. How can I break the Rule chain on the first Rule whose condition is met?**
 
-Using the RuleBook DSL, if the stop() method is used, then the Rule will break the rule chain (1) if the Rule's condition evaluates to true (2) if the Rule's action (i.e. then() functionality) executes successfully.
+Using the RuleBook DSL, if the stop() method is used, then the Rule will break the rule chain if the following 2 conditions are met (1) the Rule's condition evaluates to true and (2) the Rule's action (i.e. then() functionality) executes successfully.
 
 ```java
   RuleBook ruleBook = RuleBookBuilder.create()
