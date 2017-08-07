@@ -78,3 +78,7 @@ public class MyPojoRule {
   }
 }
 ```
+
+**8. Is RuleBook thread safe?**
+
+Yes! RuleBook has recently been updated to be thread safe. This means that the same RuleBook can be run in different threads with different facts without conflicts. What's more is that RuleBook results are also partitioned on a per thread basis and there's support for thread pooling too. So, running the same RuleBook with different facts will produce a different different result for different threads without conflict.
