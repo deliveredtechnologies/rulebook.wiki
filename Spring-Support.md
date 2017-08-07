@@ -60,6 +60,20 @@ public class SpringAppConfig {
 }
 ``` 
 
+## Using RuleBook with Spring without RuleBookFactoryBean
+
+RuleBook can also be used with Spring on its own without RuleBookFactoryBean. 
+
+```java
+@Configuration
+public class SpringAppConfig {
+  @Bean
+  public RuleBook ruleBook() {
+    return new RuleBookRunner("com.example.rulebook.spring");
+  }
+}
+```
+
 ## SpringRuleBook
 
 SpringRuleBook allows you to build a RuleBook by adding either Rules or POJO Rules. With SpringRuleBook, you can use Spring to inject POJO Rules and then add those POJO Rules to a RuleBook... a SpringRuleBook. Most of the time, RuleBookFactoryBean or building a RuleBook using RuleBookBuilder in the Spring configuration will be the preferred way to use Spring with RuleBook. But in some cases, the option to have Spring inject Rules that can then be easily added to a RuleBook might be wanted. For those cases, there is SpringRuleBook.
