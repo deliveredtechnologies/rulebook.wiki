@@ -20,7 +20,7 @@ To use the a RuleBook release, just add the release version to your pom.xml.
 <dependency>
   <groupId>com.deliveredtechnologies</groupId>
   <artifactId>rulebook-core</artifactId>
-  <version>0.7</version>
+  <version>0.8</version>
 </dependency>
 ```
 
@@ -41,7 +41,7 @@ Then add the SNAPSHOT dependency to your pom.xml.
 <dependency>
   <groupId>com.deliveredtechnologies</groupId>
   <artifactId>rulebook-core</artifactId>
-  <version>0.8-SNAPSHOT</version>
+  <version>0.9-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -50,7 +50,7 @@ Then add the SNAPSHOT dependency to your pom.xml.
 To use the RuleBook release, just add the release version to build.gradle.
 
 ```groovy
-compile: 'com.deliveredtechnologies:rulebook-core:0.7'
+compile: 'com.deliveredtechnologies:rulebook-core:0.8'
 ```
 
 To use a RuleBook SNAPSHOT (Development) release, add the Sonatype SNAPSHOT repository to build.gradle.
@@ -66,7 +66,7 @@ repositories {
 Then add the SNAPSHOT dependency to your build.gradle.
 
 ```groovy
-compile: 'com.deliveredtechnologies:rulebook-core:0.8-SNAPSHOT'
+compile: 'com.deliveredtechnologies:rulebook-core:0.9-SNAPSHOT'
 ```
 
 
