@@ -2,7 +2,7 @@ POJO Rules give the developer a ton of flexibility. Whereas, RuleBooks built wit
 
 ## What is a POJO Rule?
 
-Put simply, a POJO Rule is a Rule that is annotated so that an ordinary developer defined object can be converted into a Rule. Unlike Rules defined with the [Java DSL](RuleBook's-Java-DSL), POJO Rules are defined on a per class basis. So one POJO Rule can only define one Rule.
+Put simply, a POJO Rule is a Rule that is annotated so that a Plain Old Java Object (POJO) can be converted into a Rule. Unlike Rules defined with the [Java DSL](RuleBook's-Java-DSL), POJO Rules are defined on a per class basis. So, one POJO Rule can only define one Rule.
 
 POJO Rules can be converted to Rules on an individual basis, using RuleAdapter. Or more commonly, they can be combined into a RuleBook using all of the POJO Rules contained in a particular package using a RuleBookRunner.
 
