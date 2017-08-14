@@ -26,7 +26,7 @@ public class SpringAppConfig {
 }
 ``` 
 
-Or using the DSL.
+Or using RuleBook's Java Domain Specific Language.
 
 ```java
 @Configuration
