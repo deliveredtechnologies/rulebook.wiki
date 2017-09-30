@@ -9,7 +9,7 @@ Add the dependency
 <dependency>
   <groupId>com.deliveredtechnologies</groupId>
   <artifactId>rulebook-core</artifactId>
-  <version>0.8</version>
+  <version>0.10</version>
 </dependency>
 ```
 
@@ -17,7 +17,7 @@ Add the dependency
 
 Add the dependency
 ```groovy
-compile 'com.deliveredtechnologies:rulebook-core:0.8'
+compile 'com.deliveredtechnologies:rulebook-core:0.10'
 ```
 
 ## Write a RuleBook using the RuleBook Java DSL
