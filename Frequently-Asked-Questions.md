@@ -18,7 +18,7 @@ Currently, the default (and only) RuleBook packaged with rulebook-core is CoRRul
 
 Chain of Responsibility will scale to thousands of Rules and perhaps more. Just imagine trying to keep track of thousands of Rules.
 
-Rete is a high performance matching algorithm. Rete may execute rules in any order where the rules available for execution meet the conditions necessary for their execution. It presumes that the ordering of rules is not relevant for their execution. For these reasons, Rete can scale well for computation at an increased memory cost. The caveat is that Rete requires that rules be written in a way that works best for Rete, which is not the most intuitive way to write rules. It also means that Rete is a very poor candidate for workflow an related applications.
+Rete is a high performance matching algorithm. Rete may execute rules in any order where the rules available for execution meet the conditions necessary for their execution. It presumes that the ordering of rules is not relevant for their execution. For these reasons, Rete can scale well for computation at an increased memory cost. The caveat is that Rete requires that rules be written in a way that works best for Rete, which is not the most intuitive way to write rules. It also means that Rete is a very poor candidate for workflow and related applications.
 
 Chain of Responsibility, on the other hand, favors simplicity and predictability over performance. That's not to say that Chain of Responsibility isn't fast or that it can't scale. But it does mean that with Chain of Responsibility, the order in which Rules are invoked is completely predictable, which makes it easy to learn and use. It also means that Chain of Responsibility can be used for workflow. The tradeoff is the maximum number of rules that should be added to the rule chain is in the thousands, instead of the millions, which is still more than sufficient for most applications. 
 
@@ -81,4 +81,4 @@ public class MyPojoRule {
 
 **8. Is RuleBook thread safe?**
 
-Yes! RuleBook has recently been updated to be thread safe. This means that the same RuleBook can be run in different threads with different facts without conflicts. What's more is that RuleBook results are also partitioned on a per thread basis and there's support for thread pooling too. So, running the same RuleBook with different facts will produce a different different result for different threads without conflict.
+Yes! RuleBook is thread safe! This means that the same RuleBook can be run in different threads with different facts without conflicts. What's more is that RuleBook results are also partitioned on a per thread basis and there's support for thread pooling too. So, running the same RuleBook with different facts will produce a different different result for different threads without conflict.
