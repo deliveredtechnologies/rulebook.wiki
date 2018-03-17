@@ -1,6 +1,6 @@
 **1. Does RuleBook persist state between Rules?**
 
-Yes! State is transferred from one Rule to the next in a RuleBook using facts (objects of type NameValueReferrable). Facts, as their type implies contain a name and a reference. If a fact is changed or added in a Rule then that change or addition is present for other Rules down the rule chain.
+Yes! State is transferred from one Rule to the next in a RuleBook using facts (objects of type NameValueReferrable). Facts, as their type implies, contain a name and a reference. If a fact is changed or added in a Rule then that change or addition is present for other Rules down the rule chain.
 
 **2. What is a Result? When would I need a RuleBook Result?**
 
